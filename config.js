@@ -2,7 +2,10 @@
  *
  * chatEndpoint : URL de ton backend de discussion / code (POST JSON).
  *   Reçoit  : { messages: [{role, content}], mode: "chat" | "code", model, style, lang }
- *   Répond  : { reply: "texte de la réponse" }
+ *   Répond  : soit { reply: "texte" } (Luna l'écrit progressivement),
+ *             soit un flux en direct (text/event-stream) avec des lignes
+ *             data: {"delta":"morceau de texte"}  (affichage au fil de l'eau).
+ *   Les adresses peuvent aussi se saisir dans Paramètres → API & Développeurs.
  *
  * videoEndpoint : URL de ton backend de génération vidéo (POST JSON).
  *   Reçoit  : { prompt }
