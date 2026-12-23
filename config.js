@@ -1,23 +1,15 @@
-/* Configuration de Luna — c'est le seul fichier à modifier pour brancher tes services IA.
+/* Configuration de Luna.
  *
- * chatEndpoint : URL de ton backend de discussion / code (POST JSON).
- *   Reçoit  : { messages: [{role, content}], mode: "chat" | "code", model, style, lang }
- *   Répond  : soit { reply: "texte" } (Luna l'écrit progressivement),
- *             soit un flux en direct (text/event-stream) avec des lignes
- *             data: {"delta":"morceau de texte"}  (affichage au fil de l'eau).
- *   Les adresses peuvent aussi se saisir dans Paramètres → API & Développeurs.
+ * apiBase : adresse de ton serveur Luna (le Worker Cloudflare), sans "/" à la fin.
+ *   Exemple : "https://luna-serveur.ton-compte.workers.dev"
+ *   Tu peux aussi la saisir dans Paramètres → API & Développeurs (le champ de l'appli passe en premier).
  *
- * videoEndpoint : URL de ton backend de génération vidéo (POST JSON).
- *   Reçoit  : { prompt }
- *   Répond  : { url: "https://.../video.mp4" }
- *
- * Ne mets JAMAIS de clé API dans ce fichier : il est public sur GitHub Pages.
- * Les clés restent dans ton backend (Cloudflare Worker, Vercel, etc.).
+ * Ne mets JAMAIS de clé secrète dans ce fichier : il est public sur GitHub Pages.
+ * Les clés (Claude, OpenAI, Gemini) restent uniquement dans Cloudflare.
  */
 window.LUNA_CONFIG = {
-  chatEndpoint: "",
-  videoEndpoint: "",
-  // Génération d'images gratuite, sans clé (service Pollinations). Remplaçable par ton propre service.
+  apiBase: "",
+  // Secours gratuit tant que le serveur n'est pas branché (service Pollinations, sans clé).
   imageUrl: (prompt, seed) =>
     "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) +
     "?width=768&height=768&nologo=true&seed=" + seed,

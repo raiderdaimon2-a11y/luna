@@ -1,28 +1,35 @@
 # Luna
 
-Assistante IA personnelle : discussion, code, images, vidéos.
+Assistante IA personnelle : discussion, conseils, code et images.
 
 ## Fichiers
 
-- `index.html` : l'application (chat, menu latéral, paramètres)
-- `config.js` : adresses de tes services IA (à modifier)
+- `index.html` : l'application (mobile et ordinateur)
+- `config.js` : adresse de ton serveur Luna
+- `worker.js` : le serveur intermédiaire. Il va dans Cloudflare, **pas** sur GitHub.
 
-## Mettre Luna en ligne sur GitHub
+## Qui fait quoi
 
-1. Crée un dépôt GitHub nommé `luna`.
-2. Envoie les 3 fichiers à la racine du dépôt.
-3. Dépôt → Settings → Pages → Branch `main`, dossier `/ (root)` → Save.
-4. Luna est disponible sur `https://TON-PSEUDO.github.io/luna/`.
+- Code : Claude (Anthropic)
+- Discussion, conseils, autres demandes : OpenAI
+- Images : Gemini (Google)
+
+Les clés restent uniquement dans Cloudflare (Secrets). Elles ne doivent jamais être dans ce dépôt.
+
+## Mise en ligne sur GitHub
+
+1. Dépôt GitHub public nommé `luna`.
+2. Envoie `index.html`, `config.js` et `README.md` à la racine (Add file → Upload files → Commit changes).
+3. Settings → Pages → Branch `main`, dossier `/ (root)` → Save.
+4. Site : `https://TON-PSEUDO.github.io/luna/`
 
 ## Brancher l'IA
 
-GitHub Pages n'héberge que des fichiers : les clés API ne doivent jamais être dans ce dépôt.
-Mets-les dans un petit backend (Cloudflare Worker, Vercel, etc.) et indique son adresse dans `config.js`.
+1. Crée les trois clés (Anthropic, OpenAI, Google AI Studio) et fixe une limite de dépense sur chacune.
+2. Crée un Worker Cloudflare et colle le contenu de `worker.js`.
+3. Ajoute les secrets `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`.
+4. Ajoute la variable `ALLOWED_ORIGIN` = `https://TON-PSEUDO.github.io`.
+5. Copie l'adresse du Worker dans Luna : Paramètres → API & Développeurs.
 
-- `chatEndpoint` : reçoit `{messages, mode, model, style, lang}`, répond `{reply}`
-- `videoEndpoint` : reçoit `{prompt}`, répond `{url}`
-- Les images fonctionnent déjà sans clé (service Pollinations).
-
-## Prochaine étape
-
-Page de connexion (maquette déjà prête).
+Les noms de modèles se changent sans toucher au code, avec les variables optionnelles
+`ANTHROPIC_MODEL`, `OPENAI_MODEL` et `GEMINI_IMAGE_MODEL`.
